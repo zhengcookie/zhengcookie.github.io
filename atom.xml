@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <author>
     <name>zhengcookie</name>
@@ -11,7 +11,25 @@
   <subtitle>欢迎来到zhengcookie的博客！</subtitle>
   <title>zhengcookie</title>
   <updated>2026-08-16T14:30:00.000Z</updated>
-    <entry>
+        <entry>
+    <author><name>zhengcookie</name></author>
+    <category term="前端面试题" scheme="https://zhengcookie.github.io/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95%E9%A2%98/"/>
+    <category term="JavaScript" scheme="https://zhengcookie.github.io/tags/JavaScript/"/>
+    <category term="异步" scheme="https://zhengcookie.github.io/tags/%E5%BC%82%E6%AD%A5/"/>
+    <category term="Promise" scheme="https://zhengcookie.github.io/tags/Promise/"/>
+    <category term="setTimeout" scheme="https://zhengcookie.github.io/tags/setTimeout/"/>
+    <category term="LeetCode" scheme="https://zhengcookie.github.io/tags/LeetCode/"/>
+    <content><![CDATA[
+      <p>一次不讲八股文的理解式学习记录：从 LeetCode Sleep 题出发，一层层推透 setTimeout 不阻塞、Promise 构造同步与 .then 排队、resolve 交货与 setTimeout(resolve, ms)、以及 return 把单子交出函数。</p>
+    ]]></content>
+    <id>https://zhengcookie.github.io/zhengcookie/2026-12-01-JavaScript%E5%BC%82%E6%AD%A5-sleep%E4%BB%8EsetTimeout%E5%88%B0Promise%E8%AE%B2%E8%B5%B7/</id>
+    <link href="https://zhengcookie.github.io/zhengcookie/2026-12-01-JavaScript%E5%BC%82%E6%AD%A5-sleep%E4%BB%8EsetTimeout%E5%88%B0Promise%E8%AE%B2%E8%B5%B7/"/>
+    <published>2026-12-01T07:40:00.000Z</published>
+    <summary>从 LeetCode Sleep 题出发，讲透 setTimeout 与 Promise 的四层理解。</summary>
+    <title>JavaScript 异步：从「sleep」讲透 setTimeout 与 Promise</title>
+    <updated>2026-12-01T07:40:00.000Z</updated>
+  </entry>
+  <entry>
     <author>
       <name>zhengcookie</name>
     </author>
