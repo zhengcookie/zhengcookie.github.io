@@ -1,0 +1,1097 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="zhengcookie">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="JavaScript 原地去重：从「删除有序数组中的重复项」讲透双指针、原地修改与自测 一次不讲八股文的理解式学习记录。本文只讲一件事：怎么在一个数组身上，把重复的数盖掉，还不弄丢数据。 题目来自 LeetCode Remove Duplicates from Sorted Array：给一个已排序数组 nums，原地删掉重复项，只留一个，返回新长度 k。  这道题看着是「去重」，其实卡人的地方只">
+<meta property="og:type" content="article">
+<meta property="og:title" content="JavaScript 原地去重：从「删除有序数组中的重复项」讲透双指针、原地修改与自测">
+<meta property="og:url" content="https://zhengcookie.github.io/zhengcookie/2026-12-02-JavaScript%E5%8E%9F%E5%9C%B0%E5%8E%BB%E9%87%8D-%E4%BB%8E%E5%88%A0%E9%99%A4%E6%9C%89%E5%BA%8F%E6%95%B0%E7%BB%84%E4%B8%AD%E7%9A%84%E9%87%8D%E5%A4%8D%E9%A1%B9%E8%AE%B2%E8%B5%B7/index.html">
+<meta property="og:site_name" content="zhengcookie">
+<meta property="og:description" content="JavaScript 原地去重：从「删除有序数组中的重复项」讲透双指针、原地修改与自测 一次不讲八股文的理解式学习记录。本文只讲一件事：怎么在一个数组身上，把重复的数盖掉，还不弄丢数据。 题目来自 LeetCode Remove Duplicates from Sorted Array：给一个已排序数组 nums，原地删掉重复项，只留一个，返回新长度 k。  这道题看着是「去重」，其实卡人的地方只">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-02T06:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-02T06:31:03.094Z">
+<meta property="article:author" content="zhengcookie">
+<meta property="article:tag" content="JavaScript">
+<meta property="article:tag" content="LeetCode">
+<meta property="article:tag" content="双指针">
+<meta property="article:tag" content="数组">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>JavaScript 原地去重：从「删除有序数组中的重复项」讲透双指针、原地修改与自测 - zhengcookie</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"zhengcookie.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Fluid</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="JavaScript 原地去重：从「删除有序数组中的重复项」讲透双指针、原地修改与自测"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-02 14:40" pubdate>
+          2026年12月2日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4.4k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          37 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">JavaScript 原地去重：从「删除有序数组中的重复项」讲透双指针、原地修改与自测</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="JavaScript-原地去重：从「删除有序数组中的重复项」讲透双指针、原地修改与自测"><a href="#JavaScript-原地去重：从「删除有序数组中的重复项」讲透双指针、原地修改与自测" class="headerlink" title="JavaScript 原地去重：从「删除有序数组中的重复项」讲透双指针、原地修改与自测"></a>JavaScript 原地去重：从「删除有序数组中的重复项」讲透双指针、原地修改与自测</h1><blockquote>
+<p>一次不讲八股文的理解式学习记录。本文只讲一件事：<strong>怎么在一个数组身上，把重复的数盖掉，还不弄丢数据。</strong></p>
+<p>题目来自 LeetCode <a target="_blank" rel="noopener" href="https://leetcode.cn/problems/remove-duplicates-from-sorted-array/">Remove Duplicates from Sorted Array</a>：给一个已排序数组 <code>nums</code>，原地删掉重复项，只留一个，返回新长度 <code>k</code>。</p>
+</blockquote>
+<p>这道题看着是「去重」，其实卡人的地方只有三件事：<strong>原地到底是什么意思、写进去会不会盖掉有用的数、<code>return</code> 到底该交什么</strong>。这三个如果靠背，换个题就废；如果一层一层自己推出来，以后碰到 LC 27、LC 80、LC 283 都是同一套动作。</p>
+<h2 id="一、先把题目翻成人话"><a href="#一、先把题目翻成人话" class="headerlink" title="一、先把题目翻成人话"></a>一、先把题目翻成人话</h2><p>题面三句话，每句都是一个限制：</p>
+<ol>
+<li><strong>已排序</strong> —— 重复的数一定<strong>挨着</strong>。这是全题唯一一把钥匙，没有它这题不成立。</li>
+<li><strong>原地</strong> —— 不许 <code>const out = ...</code> 另造数组，只能改 <code>nums</code> 自己的格子。</li>
+<li><strong>返回 k</strong> —— 判题机只拿你的 <code>k</code>，再逐个比 <code>nums[0]</code> … <code>nums[k-1]</code>。k 后面剩什么它不管。</li>
+</ol>
+<p>关于「原地」，很多人以为是不许申请变量。不是：</p>
+<blockquote>
+<p><strong>「原地」&#x3D; 不许把答案装进另一个数组再交上去。</strong> 你可以随便申请 <code>w</code>、<code>i</code> 这种数字变量——被判题机认的是 <code>nums</code> 自己前 k 格的内容。</p>
+</blockquote>
+<p>顺带先钉死一件事：<code>const nums = [1,1,2]</code> 之后写 <code>nums[1] = 2</code> <strong>不会报错</strong>。</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs js"><span class="hljs-keyword">const</span> nums = [<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>]<br>nums[<span class="hljs-number">1</span>] = <span class="hljs-number">2</span><br><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(nums)   <span class="hljs-comment">// [1, 2, 2]</span><br></code></pre></td></tr></table></figure>
+
+<p>因为 <code>const</code> 锁的是「<code>nums</code> 这个名字指向那个数组」，不是格子里装的数。换格子 &#x3D; 在数组内部动，没换掉整个数组，所以不禁。</p>
+<p>对比 <code>const n = 10; n++</code> 是<strong>报错</strong>的——那是要给 <code>n</code> 换掉整个绑定。</p>
+<blockquote>
+<p>一句话：<strong><code>const</code> 锁的是名字，不是格子。</strong></p>
+</blockquote>
+<h2 id="二、为什么盖掉不会丢数据"><a href="#二、为什么盖掉不会丢数据" class="headerlink" title="二、为什么盖掉不会丢数据"></a>二、为什么盖掉不会丢数据</h2><p>这是全题最难的一个疑问。举 <code>[1, 1, 2, 2, 3]</code>，答案前 3 格应该是 <code>1 2 3</code>：</p>
+<figure class="highlight tap"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs tap">下标   <span class="hljs-number"> 0 </span><span class="hljs-number"> 1 </span><span class="hljs-number"> 2 </span><span class="hljs-number"> 3 </span> 4<br>nums   <span class="hljs-number"> 1 </span><span class="hljs-number"> 1 </span><span class="hljs-number"> 2 </span><span class="hljs-number"> 2 </span> 3<br></code></pre></td></tr></table></figure>
+
+<p>要把 <code>2</code> 写进去，最自然落到 <code>nums[1]</code>，但那格正住着 <code>1</code>。盖掉它，不丢吗？</p>
+<p><strong>不丢。</strong> 因为那个 <code>1</code> 已经在 <code>nums[0]</code> 留了一份，<code>nums[1]</code> 那份是多余副本。</p>
+<p>更普遍的一条：</p>
+<blockquote>
+<p><strong>写的位置，永远落在已经保住过的数上；而且写的位置只会往前爬，从不回头。所以它绝不会盖掉还没读到的数。</strong></p>
+</blockquote>
+<p>这就是「原地」能成立的全部理由。不是技巧，是这条几何事实。</p>
+<h2 id="三、三个空，就是全部答案"><a href="#三、三个空，就是全部答案" class="headerlink" title="三、三个空，就是全部答案"></a>三、三个空，就是全部答案</h2><p>去掉「双指针」这三个字，剩下的只有三件事：<strong>写哪儿、跟谁比、交什么</strong>。</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">removeDuplicates</span>(<span class="hljs-params">nums</span>) &#123;<br>  <span class="hljs-keyword">var</span> w = ___                          <span class="hljs-comment">// ① 下一个空位在哪</span><br>  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = <span class="hljs-number">1</span>; i &lt; nums.<span class="hljs-property">length</span>; i++) &#123;   <span class="hljs-comment">// ② 从下标 1 开始</span><br>    <span class="hljs-keyword">if</span> (nums[i] !== nums[i - <span class="hljs-number">1</span>]) &#123;     <span class="hljs-comment">// ③ 和左边那格比</span><br>      nums[w] = nums[i]<br>      w = w + <span class="hljs-number">1</span><br>    &#125;<br>  &#125;<br>  <span class="hljs-keyword">return</span> ___                           <span class="hljs-comment">// ④ 交什么</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>空</th>
+<th>填什么</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① <code>w</code> 初值</td>
+<td><code>1</code></td>
+<td><code>nums[0]</code> 是第一个保住的数，下一个空位就是它右边那格</td>
+</tr>
+<tr>
+<td>② 起点</td>
+<td>下标 <code>1</code></td>
+<td><code>nums[0]</code> 前面没有数，它<strong>无从被判为重复</strong>，天然保留</td>
+</tr>
+<tr>
+<td>③ 比较对象</td>
+<td><code>nums[i - 1]</code></td>
+<td>等于「上一个留下来的数」。已排序 ⇒ 重复必挨着 ⇒ 比左边一格就够</td>
+</tr>
+<tr>
+<td>④ <code>return</code></td>
+<td><code>w</code></td>
+<td><code>w</code> 每写一次 +1，循环结束时它自己<strong>就是「保住几个」这个数</strong></td>
+</tr>
+</tbody></table>
+<p>完整版：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">removeDuplicates</span>(<span class="hljs-params">nums</span>) &#123;<br>  <span class="hljs-keyword">if</span> (nums.<span class="hljs-property">length</span> === <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span><br>  <span class="hljs-keyword">var</span> w = <span class="hljs-number">1</span><br>  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = <span class="hljs-number">1</span>; i &lt; nums.<span class="hljs-property">length</span>; i++) &#123;<br>    <span class="hljs-keyword">if</span> (nums[i] !== nums[i - <span class="hljs-number">1</span>]) &#123;<br>      nums[w] = nums[i]<br>      w = w + <span class="hljs-number">1</span><br>    &#125;<br>  &#125;<br>  <span class="hljs-keyword">return</span> w<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h2 id="四、走一遍-1-1-2-2-3"><a href="#四、走一遍-1-1-2-2-3" class="headerlink" title="四、走一遍 [1, 1, 2, 2, 3]"></a>四、走一遍 <code>[1, 1, 2, 2, 3]</code></h2><table>
+<thead>
+<tr>
+<th>i</th>
+<th>nums[i]</th>
+<th>比 nums[i-1]</th>
+<th>动作</th>
+<th>nums 变成</th>
+<th>w</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>1</td>
+<td>1，相等</td>
+<td>跳过</td>
+<td>1 1 2 2 3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>1，不等</td>
+<td>写 nums[1]&#x3D;2</td>
+<td>1 <strong>2</strong> 2 2 3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>2，相等</td>
+<td>跳过</td>
+<td>1 2 2 2 3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>2，不等</td>
+<td>写 nums[2]&#x3D;3</td>
+<td>1 2 <strong>3</strong> 2 3</td>
+<td>3</td>
+</tr>
+</tbody></table>
+<p>返回 <code>w = 3</code>，前 3 格是 <code>1 2 3</code>。后面剩的 <code>2 3</code> 判题机不看。</p>
+<p>注意 <code>i=2</code> 那一步之后数组是 <code>1 2 2 2 3</code> —— <strong>看着不像对，因为还没写完</strong>。这不是错，是中间状态。第三个住客 <code>3</code> 还没搬进去。</p>
+<h2 id="五、return-那里最容易翻车：三个名字别混"><a href="#五、return-那里最容易翻车：三个名字别混" class="headerlink" title="五、return 那里最容易翻车：三个名字别混"></a>五、<code>return</code> 那里最容易翻车：三个名字别混</h2><p><code>return</code> 该交 <code>w</code>。但初学最容易交成下面这两个，而且两个都会<strong>恰好</strong>在某些例子里看起来对：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>它是什么</th>
+<th>对不对</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w</code></td>
+<td>已保住的个数 &#x3D; 下一个空位的下标</td>
+<td>✅ 就是 k</td>
+</tr>
+<tr>
+<td><code>nums[w]</code></td>
+<td>那个空位里<strong>装的数字</strong>（越界时是 <code>undefined</code>）</td>
+<td>❌ 值是值，个数是个数</td>
+</tr>
+<tr>
+<td><code>nums.length</code></td>
+<td>原来一共几格（含重复）</td>
+<td>❌ 只在本来就无重复时才碰巧相等</td>
+</tr>
+</tbody></table>
+<p>拿 <code>[1, 1, 2]</code> 验一下：</p>
+<ul>
+<li><code>return w</code> → <code>w</code> 停在 2 → <strong>2</strong> ✅</li>
+<li><code>return nums.length</code> → <strong>3</strong> ❌（去重后只剩 2 个）</li>
+</ul>
+<p>拿 <code>[1, 2, 3]</code> 验呢？<code>nums.length = 3</code>、<code>w = 3</code>，<strong>两个都对</strong>——于是你以为写对了。</p>
+<blockquote>
+<p>这就是本课最值钱的一条：<strong>一个写法对不对，要挑能让它露馅的例子。</strong></p>
+</blockquote>
+<h2 id="六、return-不能写进循环体里"><a href="#六、return-不能写进循环体里" class="headerlink" title="六、return 不能写进循环体里"></a>六、<code>return</code> 不能写进循环体里</h2><p>初学者常这么写：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs js"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = <span class="hljs-number">1</span>; i &lt; nums.<span class="hljs-property">length</span>; i++) &#123;<br>  <span class="hljs-keyword">if</span> (i === <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span>          <span class="hljs-comment">// ❌</span><br>  <span class="hljs-keyword">if</span> (nums[i] === nums[i-<span class="hljs-number">1</span>]) <span class="hljs-keyword">return</span>   <span class="hljs-comment">// ❌</span><br>  <span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> w                <span class="hljs-comment">// ❌</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><code>return</code> 的意思是<strong>函数当场交卷、走人</strong>。所以第一轮 <code>i = 1</code> 一进来就交卷了，循环只跑了一轮，后面的格子根本没看。</p>
+<p>正确的分工：</p>
+<blockquote>
+<p><strong>判断「要不要写」在循环里做（一轮一次）；交卷只在循环外面做（一次）。</strong></p>
+</blockquote>
+<p>用一道小题能立刻看清：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">a</span>) &#123;<br>  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = <span class="hljs-number">0</span>; i &lt; a.<span class="hljs-property">length</span>; i++) &#123;<br>    <span class="hljs-keyword">if</span> (a[i] === <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;got&#x27;</span><br>  &#125;<br>  <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;none&#x27;</span><br>&#125;<br><br><span class="hljs-title function_">f</span>([<span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">1</span>])   <span class="hljs-comment">// &#x27;got&#x27;  —— 碰到 1 当场交卷</span><br><span class="hljs-title function_">f</span>([<span class="hljs-number">2</span>, <span class="hljs-number">3</span>])      <span class="hljs-comment">// &#x27;none&#x27; —— 循环跑完，才轮到外面那行</span><br></code></pre></td></tr></table></figure>
+
+<h2 id="七、nums-i-1-和-nums-w-1-有区别吗"><a href="#七、nums-i-1-和-nums-w-1-有区别吗" class="headerlink" title="七、nums[i-1] 和 nums[w-1] 有区别吗"></a>七、<code>nums[i-1]</code> 和 <code>nums[w-1]</code> 有区别吗</h2><p>有个很自然的疑问：既然 <code>w</code> 指的是「下一个空位」，那比 <code>nums[w-1]</code>（上一个保住的数）不是更贴切吗？</p>
+<p><strong>在这题里，两种写法完全一样。</strong> 实测 9 组输入（含 <code>[]</code>、<code>[7]</code>、全重复、全不重复、<code>[0,0,1,1,1,2,2,3,3,4]</code>），输出逐字节相同。</p>
+<p>原因一句话：</p>
+<blockquote>
+<p><strong>处理完下标 <code>i-1</code> 之后，<code>nums[i-1]</code> 的值必然是「上一个保住的数」。</strong> 它要么刚被保留下（值一样），要么因相等被跳过（也是那个值）。</p>
+</blockquote>
+<p><strong>但在「每个值最多留 2 个」（LC 80）里就有区别了</strong>，那时候只有 <code>nums[w-1]</code> 对：</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th><code>nums[i-2]</code> 版</th>
+<th><code>nums[w-2]</code> 版</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[1,1,1,2,2,3]</code></td>
+<td>k&#x3D;<strong>4</strong> ❌</td>
+<td>k&#x3D;5 ✅</td>
+</tr>
+<tr>
+<td><code>[1,1,1,2,2,2]</code></td>
+<td>k&#x3D;<strong>3</strong> ❌</td>
+<td>k&#x3D;4 ✅</td>
+</tr>
+</tbody></table>
+<p>病根：<code>nums[i-2]</code> 可能读到<strong>还没被写的原始格子</strong>（旧值），而 <code>nums[w-2]</code> 读的永远是<strong>已经保住的那两个</strong>。</p>
+<p>所以养成 <code>nums[w-1]</code> 的习惯更稳——它在留 1 个时等价，往上扩到留 2 个时才不会翻车。</p>
+<h2 id="八、更简便的两种写法（以及它们的代价）"><a href="#八、更简便的两种写法（以及它们的代价）" class="headerlink" title="八、更简便的两种写法（以及它们的代价）"></a>八、更简便的两种写法（以及它们的代价）</h2><p>「双指针」不是唯一写法。下面两版都能过判题机，而且代码更短。</p>
+<h3 id="写法一：真的删掉，从后往前删"><a href="#写法一：真的删掉，从后往前删" class="headerlink" title="写法一：真的删掉，从后往前删"></a>写法一：真的删掉，从后往前删</h3><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">removeDuplicates</span>(<span class="hljs-params">nums</span>) &#123;<br>  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = nums.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>; i &gt; <span class="hljs-number">0</span>; i--) &#123;<br>    <span class="hljs-keyword">if</span> (nums[i] === nums[i - <span class="hljs-number">1</span>]) nums.<span class="hljs-title function_">splice</span>(i, <span class="hljs-number">1</span>)<br>  &#125;<br>  <span class="hljs-keyword">return</span> nums.<span class="hljs-property">length</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><code>[1,1,2,2,3]</code> 跑完数组真的变成 <code>[1,2,3]</code>，长度直接交。</p>
+<p><strong>好处</strong>：不用 <code>w</code>，不用想「写到第几格」——就是「重复的删掉」，最贴直觉。</p>
+<p><strong>唯一要动脑子的地方：必须从后往前删。</strong></p>
+<p>为什么？看 <code>[1,1,1,2]</code> 从前往后会怎样：</p>
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th>看到什么</th>
+<th>动作</th>
+<th>数组变成</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td><code>1</code></td>
+<td>留下</td>
+<td><code>1 1 1 2</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>1</code>，和左边一样</td>
+<td><strong>删掉</strong></td>
+<td><code>1 1 2</code> ← 后面全部往前挪一格</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>2</code></td>
+<td>留下</td>
+<td><code>1 1 2</code></td>
+</tr>
+</tbody></table>
+<p>结果 <code>[1,1,2]</code>，k&#x3D;3。<strong>错了，应该是 <code>[1,2]</code>，k&#x3D;2。</strong></p>
+<p>漏在：<code>i=1</code> 删掉之后，原来下标 2 那个 <code>1</code> 挪到了下标 1，可 <code>i</code> 已经加 1 变 2 了——它被跳过去了，没被检查。</p>
+<blockquote>
+<p><strong>删一个，后面每格往前挪一步；下标往前走一步，就漏看了刚挪过来的那格。从后往前删，挪动都在已经看过的那边，不会漏。</strong></p>
+</blockquote>
+<p>注意：用 <code>[1,1,2]</code> 测从前往后会<strong>碰巧对</strong>（只连续两个 <code>1</code>）。要用 <code>[1,1,1,2]</code>（连续三个）才露馅。</p>
+<h3 id="写法二：用-Set-去重"><a href="#写法二：用-Set-去重" class="headerlink" title="写法二：用 Set 去重"></a>写法二：用 Set 去重</h3><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">removeDuplicates</span>(<span class="hljs-params">nums</span>) &#123;<br>  <span class="hljs-keyword">var</span> uniq = [...<span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>(nums)]<br>  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = <span class="hljs-number">0</span>; i &lt; uniq.<span class="hljs-property">length</span>; i++) nums[i] = uniq[i]<br>  <span class="hljs-keyword">return</span> uniq.<span class="hljs-property">length</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><code>new Set</code> 自动去掉重复。但题目要求改 <code>nums</code> 本身，所以还得把结果写回去。</p>
+<p><strong>代价</strong>：它多开了一份和 <code>nums</code> 一样大的数组。题面最后一句「不要使用额外的数组空间」这条它不满足。判题机只检查答案、不检查这点，所以能过——但面试官问「这符合原地要求吗」，答案是「不符合」。</p>
+<h3 id="三版对比"><a href="#三版对比" class="headerlink" title="三版对比"></a>三版对比</h3><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>要不要 <code>w</code></th>
+<th>数组变短吗</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>双指针</td>
+<td>要</td>
+<td>不变短</td>
+<td>最规矩，题目真正想要的</td>
+</tr>
+<tr>
+<td>从后往前删</td>
+<td>不要</td>
+<td>真的变短</td>
+<td>最贴直觉，但要记住倒着走</td>
+</tr>
+<tr>
+<td>Set</td>
+<td>不要</td>
+<td>不变短</td>
+<td>最短，但开了一份额外空间</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>一句话：<strong>只改格子、不改长度 ⇒ 必须有 <code>w</code>。真的要删掉 ⇒ 不用 <code>w</code>，但要从后往前。</strong></p>
+</blockquote>
+<h2 id="九、三句话收尾"><a href="#九、三句话收尾" class="headerlink" title="九、三句话收尾"></a>九、三句话收尾</h2><ol>
+<li>「原地」不是不许申请变量，是<strong>不许把答案装进另一个数组交上去</strong>。<code>const</code> 锁的是数组本身，换格子不报错。</li>
+<li>写的位置 <code>w</code> 永远落在已经保住过的数上，而且只往前爬 ⇒ <strong>原地盖掉永远不丢数据</strong>。</li>
+<li>交卷只有一次、在循环外面；<code>return</code> 的是 <code>w</code>（保住了几个），不是 <code>nums[w]</code>（那格的值），也不是 <code>nums.length</code>（原来几格）。</li>
+</ol>
+<p>最后送一条能救命的习惯：</p>
+<blockquote>
+<p><strong>判断一个写法对不对，要挑能让它露馅的例子。</strong> 重复多的（<code>[1,1,1,2]</code>）、全不重复的（<code>[1,2,3]</code>）、空的（<code>[]</code>）、单个的（<code>[7]</code>）——四个各来一次，绝大多数错都藏不住。</p>
+</blockquote>
+<h2 id="附：同类题"><a href="#附：同类题" class="headerlink" title="附：同类题"></a>附：同类题</h2><p>同一套动作，换个条件而已：</p>
+<ul>
+<li><strong>LC 27 移除元素</strong>：条件从 <code>nums[i] !== nums[i-1]</code> 换成 <code>nums[i] !== val</code>。但 <code>w</code> 初值要从 <code>1</code> 改成 <code>0</code>、<code>i</code> 起点从 <code>1</code> 改成 <code>0</code>——因为 <code>nums[0]</code> 可能就是 <code>val</code>，没有「天然保留」这回事。</li>
+<li><strong>LC 283 移动零</strong>：先把非零往前搬（同 LC 27），再把末尾补零。</li>
+<li><strong>LC 80 删除重复项 II</strong>（最多留 2 个）：<code>w</code> 从 2 起、<code>i</code> 从 2 起、比较对象是 <code>nums[w-2]</code>。<strong>这里必须用 <code>nums[w-2]</code>，用 <code>nums[i-2]</code> 会错。</strong></li>
+</ul>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95%E9%A2%98/" class="category-chain-item">前端面试题</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/JavaScript/" class="print-no-link">#JavaScript</a>
+      
+        <a href="/tags/LeetCode/" class="print-no-link">#LeetCode</a>
+      
+        <a href="/tags/%E6%95%B0%E7%BB%84/" class="print-no-link">#数组</a>
+      
+        <a href="/tags/%E5%8F%8C%E6%8C%87%E9%92%88/" class="print-no-link">#双指针</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>JavaScript 原地去重：从「删除有序数组中的重复项」讲透双指针、原地修改与自测</div>
+      <div>https://zhengcookie.github.io/zhengcookie/2026-12-02-JavaScript原地去重-从删除有序数组中的重复项讲起/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>zhengcookie</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月2日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/zhengcookie/2026-12-02-JavaScript%E9%99%90%E6%97%B6%E7%BC%93%E5%AD%98-%E4%BB%8ETimeLimitedCache%E8%AE%B2%E8%B5%B7/" title="JavaScript 限时缓存：从「TimeLimitedCache」讲透 class、过期时间与边界">
+                        <span class="hidden-mobile">JavaScript 限时缓存：从「TimeLimitedCache」讲透 class、过期时间与边界</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
