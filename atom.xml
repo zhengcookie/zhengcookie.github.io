@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <author>
     <name>zhengcookie</name>
@@ -10,8 +10,42 @@
   <rights>All rights reserved 2026, zhengcookie</rights>
   <subtitle>欢迎来到zhengcookie的博客！</subtitle>
   <title>zhengcookie</title>
-  <updated>2026-08-16T14:30:00.000Z</updated>
+  <updated>2026-12-02T02:00:00.000Z</updated>
         <entry>
+    <author><name>zhengcookie</name></author>
+    <category term="前端面试题" scheme="https://zhengcookie.github.io/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95%E9%A2%98/"/>
+    <category term="JavaScript" scheme="https://zhengcookie.github.io/tags/JavaScript/"/>
+    <category term="数组" scheme="https://zhengcookie.github.io/tags/%E6%95%B0%E7%BB%84/"/>
+    <category term="双指针" scheme="https://zhengcookie.github.io/tags/%E5%8F%8C%E6%8C%87%E9%92%88/"/>
+    <category term="LeetCode" scheme="https://zhengcookie.github.io/tags/LeetCode/"/>
+    <content><![CDATA[
+      <p>一次不讲八股文的理解式学习记录：从 LeetCode 删除重复项出发，讲透「原地」不是不许申请变量、w 永远落在已保住数上所以盖掉不丢数据、return 该交 w 而不是 nums[w]、以及为什么比 nums[i-1] 就够。</p>
+    ]]></content>
+    <id>https://zhengcookie.github.io/zhengcookie/2026-12-02-JavaScript%E5%8E%9F%E5%9C%B0%E5%8E%BB%E9%87%8D-%E4%BB%8E%E5%88%A0%E9%99%A4%E6%9C%89%E5%BA%8F%E6%95%B0%E7%BB%84%E4%B8%AD%E7%9A%84%E9%87%8D%E5%A4%8D%E9%A1%B9%E8%AE%B2%E8%B5%B7/</id>
+    <link href="https://zhengcookie.github.io/zhengcookie/2026-12-02-JavaScript%E5%8E%9F%E5%9C%B0%E5%8E%BB%E9%87%8D-%E4%BB%8E%E5%88%A0%E9%99%A4%E6%9C%89%E5%BA%8F%E6%95%B0%E7%BB%84%E4%B8%AD%E7%9A%84%E9%87%8D%E5%A4%8D%E9%A1%B9%E8%AE%B2%E8%B5%B7/"/>
+    <published>2026-12-02T06:40:00.000Z</published>
+    <summary>从 LeetCode 删除重复项出发，讲透原地修改、双指针与自测例子。</summary>
+    <title>JavaScript 原地去重：从「删除有序数组中的重复项」讲透双指针、原地修改与自测</title>
+    <updated>2026-12-02T06:40:00.000Z</updated>
+  </entry>
+  <entry>
+    <author><name>zhengcookie</name></author>
+    <category term="前端面试题" scheme="https://zhengcookie.github.io/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95%E9%A2%98/"/>
+    <category term="JavaScript" scheme="https://zhengcookie.github.io/tags/JavaScript/"/>
+    <category term="class" scheme="https://zhengcookie.github.io/tags/class/"/>
+    <category term="this" scheme="https://zhengcookie.github.io/tags/this/"/>
+    <category term="LeetCode" scheme="https://zhengcookie.github.io/tags/LeetCode/"/>
+    <content><![CDATA[
+      <p>一次不讲八股文的理解式学习记录：从 LeetCode 限时缓存题出发，讲透 new 一次造一只独立盒子、过期不是删除而是记截止时刻比大小、count 逐格过门、以及 &gt;= 与 &gt; 的边界。</p>
+    ]]></content>
+    <id>https://zhengcookie.github.io/zhengcookie/2026-12-02-JavaScript%E9%99%90%E6%97%B6%E7%BC%93%E5%AD%98-%E4%BB%8ETimeLimitedCache%E8%AE%B2%E8%B5%B7/</id>
+    <link href="https://zhengcookie.github.io/zhengcookie/2026-12-02-JavaScript%E9%99%90%E6%97%B6%E7%BC%93%E5%AD%98-%E4%BB%8ETimeLimitedCache%E8%AE%B2%E8%B5%B7/"/>
+    <published>2026-12-02T02:00:00.000Z</published>
+    <summary>从 LeetCode 限时缓存题出发，讲透 class 实例、过期判断与边界。</summary>
+    <title>JavaScript 限时缓存：从「TimeLimitedCache」讲透 class、过期时间与边界</title>
+    <updated>2026-12-02T02:00:00.000Z</updated>
+  </entry>
+  <entry>
     <author><name>zhengcookie</name></author>
     <category term="前端面试题" scheme="https://zhengcookie.github.io/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95%E9%A2%98/"/>
     <category term="JavaScript" scheme="https://zhengcookie.github.io/tags/JavaScript/"/>
